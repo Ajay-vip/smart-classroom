@@ -395,6 +395,33 @@ def init_db():
     db.session.commit()
     print("Database ready. Demo staff: staff@classroom.local / Staff@123")
     print("Demo student: student@classroom.local / Student@123")
+    def ensure_database():
+    with app.app_context():
+        db.create_all()
+
+        if not User.query.filter_by(email="staff@classroom.local").first():
+            staff = User(
+                name="Demo Staff",
+                email="staff@classroom.local",
+                role="staff"
+            )
+            staff.set_password("Staff@123")
+            db.session.add(staff)
+
+        if not User.query.filter_by(email="student@classroom.local").first():
+            student = User(
+                name="Demo Student",
+                register_no="BCS001",
+                email="student@classroom.local",
+                role="student"
+            )
+            student.set_password("Student@123")
+            db.session.add(student)
+
+        db.session.commit()
+
+
+ensure_database()
 
 if __name__ == "__main__":
     with app.app_context():
