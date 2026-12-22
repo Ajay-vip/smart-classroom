@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Smart Classroom{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+</head>
+<body>
+  
+  <body>
+
+  <!-- Smart Classroom Logo Intro -->
+  <div class="intro-screen" id="intro-screen">
+    <div class="intro-content">
+      <img
+        src="{{ url_for('static', filename='images/smart-classroom-logo.jpeg') }}"
+        class="intro-logo-img"
+        alt="Smart Classroom Logo"
+      >
+      <h1>SMART <span>CLASSROOM</span></h1>
+      <p>BHARATHIAR UNIVERSITY</p>
+      <div class="intro-loader"></div>
+    </div>
+  </div>
+
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('dashboard') if current_user.is_authenticated else url_for('login') }}">
+      <span class="brand-mark">SC</span><span>Smart<span class="accent">Classroom</span><small>Bharathiar University · B.Sc Computer Science</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="clock" id="live-clock"></span>
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Toggle theme">☼</button>
+      {% if current_user.is_authenticated %}
+        <span class="user-chip">{{ current_user.name }} · {{ current_user.role|title }}</span>
+        <a class="text-link" href="{{ url_for('logout') }}">Logout</a>
+      {% endif %}
+    </div>
+  </header>
+  {% if current_user.is_authenticated %}
+  <aside class="sidebar">
+    <div class="side-label">WORKSPACE</div>
+    <a href="{{ url_for('dashboard') }}">⌂ <span>Dashboard</span></a>
+    {% if current_user.role == 'staff' %}
+      <a href="{{ url_for('students') }}">♙ <span>Students</span></a>
+      <a href="{{ url_for('attendance') }}">◷ <span>Attendance</span></a>
+      <a href="{{ url_for('assignments') }}">▤ <span>Assignments</span></a>
+      <a href="{{ url_for('submissions') }}">⇧ <span>Submissions</span></a>
+      <a href="{{ url_for('exams') }}">▦ <span>Exam timetable</span></a>
+      <a href="{{ url_for('announcements') }}">◉ <span>Announcements</span></a>
+    {% else %}
+      <a href="{{ url_for('exams') }}">▦ <span>Exam timetable</span></a>
+    {% endif %}
+    <a href="{{ url_for('materials') }}">▧ <span>Study materials</span></a>
+    <a href="{{ url_for('profile') }}">◎ <span>My profile</span></a>
+    <div class="sidebar-foot">III YEAR · COMPUTER SCIENCE</div>
+  </aside>
+  {% endif %}
+  <main class="{% if current_user.is_authenticated %}main-content{% else %}auth-content{% endif %}">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}<div class="flash-stack">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+    <footer>SMART CLASSROOM MANAGEMENT SYSTEM <span>·</span> Academic workspace</footer>
+  </main>
+</body></html>

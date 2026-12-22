@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block title %}Welcome · Smart Classroom{% endblock %}
+{% block content %}
+<section class="login-wrap">
+  <div class="intro-copy"><div class="eyebrow">B.SC COMPUTER SCIENCE · III YEAR</div>
+    <h1>One class.<br><span class="gradient-text">One smart space.</span></h1>
+    <p>Manage learning, attendance, assignments and exam schedules from one connected classroom portal.</p>
+    <div class="feature-pills"><span>✦ Smart learning</span><span>◷ Live schedule</span><span>⇧ Easy submissions</span></div>
+  </div>
+  <div class="login-card">
+    <div class="logo-orbit"><div class="logo-core">SC</div></div>
+    <div class="eyebrow center">WELCOME BACK</div><h2>Sign in to continue</h2>
+    <p class="muted center">Use your staff or student account</p>
+    <form method="post" class="form-stack">
+      <label>Email address<input type="email" name="email" placeholder="name@college.edu" required autocomplete="username"></label>
+      <label>Password<input type="password" name="password" placeholder="Enter your password" required autocomplete="current-password"></label>
+      <button class="btn primary full" type="submit">Sign in <span>→</span></button>
+    </form>
+    <div class="demo-note"><b>Demo access</b><br>Staff: staff@classroom.local / Staff@123<br>Student: student@classroom.local / Student@123</div>
+  </div>
+</section>
+{% endblock %}

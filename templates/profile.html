@@ -1,0 +1,83 @@
+
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <div class="eyebrow">STUDENT MANAGEMENT</div>
+        <h1>My Profile</h1>
+        <p>Manage your personal and academic information.</p>
+    </div>
+</div>
+
+<div class="panel profile-card">
+    <div class="avatar">{{ current_user.name[:1]|upper }}</div>
+    <div>
+        <h2>{{ current_user.name }}</h2>
+        <p>{{ current_user.email }}</p>
+        <span class="status done">{{ current_user.role|title }}</span>
+    </div>
+</div>
+
+{% if current_user.role == 'student' %}
+
+<div class="panel">
+    <h2>Personal Details</h2>
+    <div class="content-grid">
+        <div><b>Student Name</b><p>{{ current_user.name }}</p></div>
+        <div><b>Register Number</b><p>{{ current_user.register_no or 'Not added' }}</p></div>
+        <div><b>Date of Birth</b><p>{{ current_user.date_of_birth or 'Not added' }}</p></div>
+        <div><b>Gender</b><p>{{ current_user.gender or 'Not added' }}</p></div>
+        <div><b>Mobile Number</b><p>{{ current_user.mobile or 'Not added' }}</p></div>
+        <div><b>Email ID</b><p>{{ current_user.email }}</p></div>
+        <div><b>Parent / Guardian</b><p>{{ current_user.guardian_name or 'Not added' }}</p></div>
+        <div><b>Parent Mobile</b><p>{{ current_user.guardian_mobile or 'Not added' }}</p></div>
+        <div><b>Blood Group</b><p>{{ current_user.blood_group or 'Not added' }}</p></div>
+        <div><b>Aadhaar (Last 4 digits)</b><p>{{ current_user.aadhaar_last4 or 'Not added' }}</p></div>
+        <div><b>Address</b><p>{{ current_user.address or 'Not added' }}</p></div>
+    </div>
+</div>
+
+<div class="panel">
+    <h2>Academic Details</h2>
+    <div class="content-grid">
+        <div><b>College Name</b><p>{{ current_user.college_name or 'Not added' }}</p></div>
+        <div><b>Department</b><p>{{ current_user.department or 'Not added' }}</p></div>
+        <div><b>Year</b><p>{{ current_user.year or 'Not added' }}</p></div>
+        <div><b>Semester</b><p>{{ current_user.semester or 'Not added' }}</p></div>
+        <div><b>Admission Number</b><p>{{ current_user.admission_no or 'Not added' }}</p></div>
+    </div>
+</div>
+
+<div class="content-grid">
+    <div class="panel">
+        <h2>Recent Attendance</h2>
+        {% for r in attendance_rows %}
+        <div class="list-row">
+            <b>{{ r.attendance_date.strftime('%d %b %Y') }}</b>
+            <span class="status {{ 'done' if r.status=='Present' else 'late' }}">{{ r.status }}</span>
+        </div>
+        {% else %}
+        <div class="empty-state">No attendance records yet.</div>
+        {% endfor %}
+    </div>
+
+    <div class="panel">
+        <h2>Assignment Reviews</h2>
+        {% for s in submissions_rows %}
+        <div class="list-row">
+            <div class="list-main">
+                <b>{{ s.assignment.title }}</b>
+                <small>{{ s.feedback or 'Awaiting staff feedback' }}</small>
+            </div>
+            <span class="count-pill">{{ s.marks if s.marks is not none else 'Pending' }}</span>
+        </div>
+        {% else %}
+        <div class="empty-state">No submissions yet.</div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endif %}
+{% endblock %}
